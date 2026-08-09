@@ -1,0 +1,73 @@
+@model Product
+@{
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+<div class="col-sm-6 col-lg-3">
+    <article class="product-card card h-100">
+        <div class="product-card-media">
+            @if (Model.ImagePath is not null)
+            {
+                <img src="@Model.ImagePath" class="product-card-image" alt="@Model.Name" />
+            }
+            else
+            {
+                <div class="product-card-image product-card-placeholder">
+                    <i class="bi bi-image" aria-hidden="true"></i>
+                </div>
+            }
+        </div>
+        <div class="card-body d-flex flex-column">
+            <div class="product-category">@Model.Category?.Name</div>
+            <h2 class="product-card-title">
+                <a class="product-card-link stretched-link" asp-controller="Products" asp-action="Details"
+                   asp-route-id="@Model.Id">@Model.Name</a>
+            </h2>
+
+            @if (Model.StockQuantity > 0 && Model.IsActive)
+            {
+                <div class="product-stock is-available">
+                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i> Na zalogi
+                </div>
+            }
+            else
+            {
+                <div class="product-stock is-unavailable">
+                    <i class="bi bi-x-circle-fill" aria-hidden="true"></i> Ni na zalogi
+                </div>
+            }
+
+            <div class="product-card-footer mt-auto">
+                <strong class="product-price">@Model.Price.ToString("C")</strong>
+                @if (Model.StockQuantity > 0 && Model.IsActive)
+                {
+                    if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form class="product-card-action" asp-controller="Cart" asp-action="Add"
+                              asp-route-productId="@Model.Id" method="post">
+                            <input type="hidden" name="quantity" value="1" />
+                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                            <button class="btn btn-primary btn-sm" type="submit"
+                                    aria-label="Dodaj @Model.Name v košarico">
+                                <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Dodaj v košarico
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="product-card-action btn btn-primary btn-sm" asp-controller="Account" asp-action="Login"
+                           asp-route-returnUrl="@returnUrl" aria-label="Prijavite se za nakup izdelka @Model.Name">
+                            <i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Dodaj v košarico
+                        </a>
+                    }
+                }
+                else
+                {
+                    <button class="product-card-action btn btn-secondary btn-sm" type="button" disabled>
+                        Ni na voljo
+                    </button>
+                }
+            </div>
+        </div>
+    </article>
+</div>

@@ -1,0 +1,19 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var overviewActive = controller == "Admin" && action == "Index";
+    var productsActive = controller == "Admin" && action == "Products";
+    var categoriesActive = controller == "Admin" && action == "Categories";
+    var ordersActive = controller == "Orders" && action == "Admin";
+}
+
+<nav class="admin-nav nav nav-pills gap-1 mb-4" aria-label="Administracija">
+    <a class="nav-link @(overviewActive ? "active" : null)" aria-current="@(overviewActive ? "page" : null)"
+       asp-controller="Admin" asp-action="Index">Pregled</a>
+    <a class="nav-link @(productsActive ? "active" : null)" aria-current="@(productsActive ? "page" : null)"
+       asp-controller="Admin" asp-action="Products">Izdelki</a>
+    <a class="nav-link @(categoriesActive ? "active" : null)" aria-current="@(categoriesActive ? "page" : null)"
+       asp-controller="Admin" asp-action="Categories">Kategorije</a>
+    <a class="nav-link @(ordersActive ? "active" : null)" aria-current="@(ordersActive ? "page" : null)"
+       asp-controller="Orders" asp-action="Admin">Naročila</a>
+</nav>

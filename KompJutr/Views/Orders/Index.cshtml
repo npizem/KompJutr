@@ -1,0 +1,44 @@
+@model IReadOnlyList<Order>
+@{
+    var isAdmin = (bool)(ViewData["Admin"] ?? false);
+    ViewData["Title"] = isAdmin ? "Vsa naročila" : "Moja naročila";
+}
+
+<h1 class="h2 mb-3">@ViewData["Title"]</h1>
+@if (isAdmin)
+{
+    <partial name="~/Views/Admin/_AdminNav.cshtml" />
+}
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Ni naročil.</div>
+}
+else
+{
+    <div class="table-responsive card">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Številka</th>
+                    @if (isAdmin) { <th>Kupec</th> }
+                    <th>Datum</th>
+                    <th>Status</th>
+                    <th>Skupaj</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@order.Id">@order.OrderNumber</a></td>
+                        @if (isAdmin) { <td>@order.User.DisplayName</td> }
+                        <td>@order.CreatedAtUtc.ToLocalTime().ToString("d")</td>
+                        <td>@order.Status.ToSlovenianLabel()</td>
+                        <td>@order.Total.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

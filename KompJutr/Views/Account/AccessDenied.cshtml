@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Dostop zavrnjen";
+}
+
+<section class="empty-state" aria-labelledby="access-denied-title">
+    <i class="bi bi-shield-lock empty-state-icon text-danger" aria-hidden="true"></i>
+    <h1 id="access-denied-title" class="h2">Dostop zavrnjen</h1>
+    <p class="text-body-secondary">Za ogled te vsebine nimate ustreznih dovoljenj.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Na začetno stran</a>
+</section>

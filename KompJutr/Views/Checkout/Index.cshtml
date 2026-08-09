@@ -1,0 +1,73 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Blagajna";
+}
+
+<h1 class="h2 mb-4">Blagajna</h1>
+
+<form method="post">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card card-body">
+                <h2 class="h5">Podatki za dostavo</h2>
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="RecipientName" class="form-label">Prejemnik</label>
+                    <input asp-for="RecipientName" class="form-control" />
+                    <span asp-validation-for="RecipientName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="StreetAddress" class="form-label">Naslov</label>
+                    <input asp-for="StreetAddress" class="form-control" />
+                    <span asp-validation-for="StreetAddress" class="text-danger"></span>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-4">
+                        <label asp-for="PostalCode" class="form-label">Poštna številka</label>
+                        <input asp-for="PostalCode" class="form-control" />
+                        <span asp-validation-for="PostalCode" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-8">
+                        <label asp-for="City" class="form-label">Kraj</label>
+                        <input asp-for="City" class="form-control" />
+                        <span asp-validation-for="City" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label">Telefon</label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Note" class="form-label">Opomba</label>
+                    <textarea asp-for="Note" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Note" class="text-danger"></span>
+                </div>
+                <p class="mb-0"><strong>Plačilo:</strong> po povzetju</p>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card card-body">
+                <h2 class="h5">Povzetek</h2>
+                @foreach (var item in Model.Items)
+                {
+                    <div class="d-flex justify-content-between border-bottom py-2">
+                        <span>@item.ProductName × @item.Quantity</span>
+                        <span>@((item.Price * item.Quantity).ToString("C"))</span>
+                    </div>
+                }
+                <div class="d-flex justify-content-between h5 mt-3">
+                    <span>Skupaj</span>
+                    <span>@Model.Total.ToString("C")</span>
+                </div>
+                <button class="btn btn-primary mt-3" type="submit">Oddaj naročilo</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

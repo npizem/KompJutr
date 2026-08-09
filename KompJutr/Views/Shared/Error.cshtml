@@ -1,0 +1,18 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Prišlo je do napake";
+}
+
+<section class="empty-state" aria-labelledby="error-title">
+    <i class="bi bi-exclamation-triangle empty-state-icon text-danger" aria-hidden="true"></i>
+    <h1 id="error-title" class="h2">Prišlo je do napake</h1>
+    <p class="text-body-secondary">Zahteve trenutno ni bilo mogoče obdelati. Poskusite znova pozneje.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Nazaj na začetno stran</a>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="small text-body-secondary mt-4 mb-0">
+            Referenčna oznaka: <code>@Model.RequestId</code>
+        </p>
+    }
+</section>

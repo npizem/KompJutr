@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Informacije in zasebnost";
+    ViewData["MetaDescription"] = "Splošne informacije o šolskem projektu KompJutr in varovanju podatkov.";
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <div class="card help-navigation">
+            <div class="card-header fw-semibold">Vsebina</div>
+            <nav class="list-group list-group-flush" aria-label="Vsebina strani">
+                <a class="list-group-item list-group-item-action" href="#projekt">O projektu</a>
+                <a class="list-group-item list-group-item-action" href="#uporaba">Uporaba aplikacije</a>
+                <a class="list-group-item list-group-item-action" href="#zasebnost">Zasebnost</a>
+                <a class="list-group-item list-group-item-action" href="#piskotki">Piškotki</a>
+            </nav>
+        </div>
+    </aside>
+
+    <div class="col-lg-9">
+        <h1 class="h2 mb-2">Informacije in zasebnost</h1>
+        <p class="text-body-secondary mb-4">Splošne informacije o projektu KompJutr in uporabi podatkov.</p>
+
+        <section id="projekt" class="card mb-3 scroll-section">
+            <div class="card-body">
+                <h2 class="h4">O projektu</h2>
+                <p>KompJutr je šolski projekt, izdelan kot izdelek za poklicno maturo na srednji šoli. Namen aplikacije je prikaz razvoja sodobne spletne trgovine z računalniškimi komponentami.</p>
+                <p class="mb-0">Aplikacija je namenjena predstavitvi znanja in ni prava spletna trgovina. Izdelki, cene, zaloga in naročila so prikazni podatki.</p>
+            </div>
+        </section>
+
+        <section id="uporaba" class="card mb-3 scroll-section">
+            <div class="card-body">
+                <h2 class="h4">Uporaba aplikacije</h2>
+                <p>Obiskovalci lahko pregledujejo in iščejo izdelke. Registrirani uporabniki lahko uporabljajo košarico, oddajo prikazno naročilo in spremljajo njegovo stanje.</p>
+                <div class="alert alert-info mb-0" role="note">
+                    Oddana naročila niso zavezujoča, ne bodo dostavljena ali zaračunana. V aplikacijo ne vnašajte resničnih občutljivih podatkov.
+                </div>
+            </div>
+        </section>
+
+        <section id="zasebnost" class="card mb-3 scroll-section">
+            <div class="card-body">
+                <h2 class="h4">Zasebnost</h2>
+                <p>Za prikaz delovanja registracije in naročanja aplikacija shrani podatke, ki jih uporabnik vnese sam, na primer prikazno ime, e-poštni naslov ter podatke prikaznega naročila.</p>
+                <p>Podatki se uporabljajo samo za delovanje in predstavitev funkcionalnosti projekta. Do svojih naročil lahko dostopa prijavljeni uporabnik, do podatkov za upravljanje aplikacije pa tudi administrator.</p>
+                <p class="mb-0">Gesla niso shranjena v berljivi obliki. Za vprašanja ali odstranitev vnesenih podatkov se obrnite na upravljavca predstavitvene namestitve.</p>
+            </div>
+        </section>
+
+        <section id="piskotki" class="card scroll-section">
+            <div class="card-body">
+                <h2 class="h4">Piškotki in lokalna shramba</h2>
+                <p>KompJutr uporablja le podatke brskalnika, ki so potrebni za osnovno delovanje aplikacije:</p>
+                <ul class="mb-0">
+                    <li>piškotek za prijavljeno uporabniško sejo,</li>
+                    <li>varnostni piškotek za zaščito obrazcev,</li>
+                    <li>lokalno shranjeno izbiro svetle ali temne teme.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+</div>

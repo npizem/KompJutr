@@ -1,0 +1,14 @@
+@model ProductFormViewModel
+@{
+    ViewData["Title"] = "Uredi izdelek";
+}
+
+<h1 class="h2 mb-4">Uredi izdelek</h1>
+<form method="post" enctype="multipart/form-data" class="card card-body">
+    <input asp-for="Id" type="hidden" />
+    <partial name="_ProductForm" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

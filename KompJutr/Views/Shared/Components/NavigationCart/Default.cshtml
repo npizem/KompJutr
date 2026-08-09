@@ -1,0 +1,8 @@
+@model int
+<a class="btn btn-outline-primary position-relative" asp-controller="Cart" asp-action="Index">
+    <i class="bi bi-cart3"></i> Košarica
+    @if (Model > 0)
+    {
+        <span class="badge text-bg-danger">@Model</span>
+    }
+</a>

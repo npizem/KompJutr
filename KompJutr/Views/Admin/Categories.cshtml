@@ -1,0 +1,46 @@
+@model IReadOnlyList<Category>
+@{
+    ViewData["Title"] = "Kategorije";
+}
+
+<div class="page-heading">
+    <h1 class="h2 mb-0">Kategorije</h1>
+    <a class="btn btn-primary" asp-action="CreateCategory">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nova kategorija
+    </a>
+</div>
+<partial name="_AdminNav" />
+
+<div class="table-responsive card">
+    <table class="table align-middle mb-0">
+        <thead><tr><th>Ime</th><th>Ikona</th><th>Vrstni red</th><th>Izdelki</th><th class="text-end">Dejanja</th></tr></thead>
+        <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>@category.Name</td>
+                <td>
+                    <span class="table-icon" aria-hidden="true">
+                        <i class="bi @(category.IconName ?? "bi-grid")"></i>
+                    </span>
+                    <span class="visually-hidden">Ikona kategorije @category.Name</span>
+                </td>
+                <td>@category.DisplayOrder</td>
+                <td><span class="count-badge">@category.Products.Count</span></td>
+                <td class="text-end">
+                    <div class="d-inline-flex gap-1">
+                        <a class="btn btn-sm btn-outline-primary" asp-action="EditCategory" asp-route-id="@category.Id">Uredi</a>
+                        <form asp-action="DeleteCategory" asp-route-id="@category.Id" method="post"
+                              onsubmit="return confirm('Ali res želite izbrisati to kategorijo?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit"
+                                    title="Izbriši" aria-label="Izbriši kategorijo @category.Name">
+                                <i class="bi bi-trash" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

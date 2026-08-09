@@ -1,0 +1,75 @@
+@model ProductBrowseViewModel
+@{
+    ViewData["Title"] = "Izdelki";
+}
+
+<div class="page-heading page-heading-simple">
+    <h1 class="h2 mb-0">Izdelki</h1>
+</div>
+
+<form method="get" class="filter-card card card-body mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label for="q" class="form-label">Iskanje</label>
+            <input id="q" name="q" value="@Model.Search" class="form-control" placeholder="Ime ali opis izdelka" />
+        </div>
+        <div class="col-md-3">
+            <label for="categoryId" class="form-label">Kategorija</label>
+            <select id="categoryId" name="categoryId" class="form-select">
+                <option value="">Vse kategorije</option>
+                @foreach (var category in Model.Categories)
+                {
+                    if (Model.CategoryId == category.Id)
+                    {
+                        <option value="@category.Id" selected>@category.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label for="sort" class="form-label">Razvrsti</label>
+            <select id="sort" name="sort" class="form-select">
+                @foreach (var option in new[]
+                {
+                    (Value: "newest", Label: "Najnovejši"),
+                    (Value: "name", Label: "Ime"),
+                    (Value: "price-asc", Label: "Cena naraščajoče"),
+                    (Value: "price-desc", Label: "Cena padajoče")
+                })
+                {
+                    if (Model.Sort == option.Value)
+                    {
+                        <option value="@option.Value" selected>@option.Label</option>
+                    }
+                    else
+                    {
+                        <option value="@option.Value">@option.Label</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Prikaži</button>
+        </div>
+    </div>
+</form>
+
+<div class="results-count">Najdenih izdelkov <strong>@Model.Products.Count</strong></div>
+
+@if (Model.Products.Count == 0)
+{
+    <div class="alert alert-info">Ni izdelkov, ki ustrezajo iskanju.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var product in Model.Products)
+        {
+            <partial name="_ProductCard" model="product" />
+        }
+    </div>
+}

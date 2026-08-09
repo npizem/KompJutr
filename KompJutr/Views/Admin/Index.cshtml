@@ -1,0 +1,64 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Administracija";
+}
+
+<div class="page-heading page-heading-simple">
+    <h1 class="h2 mb-0">Administracija</h1>
+</div>
+<partial name="_AdminNav" />
+
+<div class="row g-3">
+    <div class="col-sm-6 col-lg-3">
+        <div class="dashboard-stat card card-body"><span class="text-body-secondary">Izdelki</span><strong class="h3">@Model.Products</strong></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="dashboard-stat card card-body"><span class="text-body-secondary">Naročila</span><strong class="h3">@Model.Orders</strong></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="dashboard-stat card card-body"><span class="text-body-secondary">Uporabniki</span><strong class="h3">@Model.Users</strong></div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="dashboard-stat card card-body"><span class="text-body-secondary">Prihodki</span><strong class="h3">@Model.Revenue.ToString("C")</strong></div>
+    </div>
+</div>
+
+<section class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Zadnja naročila</h2>
+        <a asp-controller="Orders" asp-action="Admin">Vsa naročila</a>
+    </div>
+
+    @if (Model.RecentOrders.Count == 0)
+    {
+        <div class="alert alert-info">Ni oddanih naročil.</div>
+    }
+    else
+    {
+        <div class="table-responsive card">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Številka</th>
+                        <th>Kupec</th>
+                        <th>Status</th>
+                        <th>Datum</th>
+                        <th>Skupaj</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var order in Model.RecentOrders)
+                {
+                    <tr>
+                        <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">@order.OrderNumber</a></td>
+                        <td>@order.CustomerName</td>
+                        <td>@order.Status.ToSlovenianLabel()</td>
+                        <td>@order.CreatedAtUtc.ToLocalTime().ToString("g")</td>
+                        <td>@order.Total.ToString("C")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

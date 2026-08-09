@@ -1,0 +1,132 @@
+@model ProductDetailsViewModel
+@{
+    var product = Model.Product;
+    ViewData["Title"] = product.Name;
+}
+
+<nav class="product-back-nav" aria-label="Navigacija izdelka">
+    <a asp-action="Browse"><i class="bi bi-arrow-left" aria-hidden="true"></i> Nazaj na izdelke</a>
+</nav>
+
+<div class="product-detail-layout row g-4 g-xl-5 align-items-start">
+    <div class="col-lg-6">
+        <div class="product-detail-media">
+            @if (product.ImagePath is not null)
+            {
+                <img src="@product.ImagePath" class="product-detail-image" alt="@product.Name" />
+            }
+            else
+            {
+                <div class="product-detail-placeholder">
+                    <i class="bi bi-image" aria-hidden="true"></i>
+                    <span>Slika izdelka ni na voljo</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="product-detail-content">
+            <a class="product-detail-category" asp-action="Browse" asp-route-categoryId="@product.CategoryId">
+                @product.Category.Name
+            </a>
+            <h1>@product.Name</h1>
+
+            <section class="product-description" aria-labelledby="product-description-heading">
+                <h2 id="product-description-heading">Opis izdelka</h2>
+                <p>@product.Description</p>
+            </section>
+
+            <div class="purchase-panel">
+                <div class="purchase-summary">
+                    <div>
+                        <span class="purchase-label">Cena</span>
+                        <strong class="purchase-price">@product.Price.ToString("C")</strong>
+                    </div>
+                    @if (product.StockQuantity > 0 && product.IsActive)
+                    {
+                        <span class="purchase-stock @(product.StockQuantity < 5 ? "is-low" : "is-available")">
+                            <i class="bi @(product.StockQuantity < 5 ? "bi-exclamation-circle-fill" : "bi-check-circle-fill")" aria-hidden="true"></i>
+                            @(product.StockQuantity < 5 ? $"Samo še {product.StockQuantity}" : "Na zalogi")
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="purchase-stock is-unavailable">
+                            <i class="bi bi-x-circle-fill" aria-hidden="true"></i>Ni na zalogi
+                        </span>
+                    }
+                </div>
+
+                @if (product.StockQuantity > 0 && product.IsActive)
+                {
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Cart" asp-action="Add" asp-route-productId="@product.Id" method="post"
+                              class="product-buy-form">
+                            <div>
+                                <label for="product-quantity">Količina</label>
+                                <div class="quantity-control" data-quantity-control>
+                                    <button type="button" data-quantity-decrease aria-label="Zmanjšaj količino">
+                                        <i class="bi bi-dash" aria-hidden="true"></i>
+                                    </button>
+                                    <input id="product-quantity" type="number" name="quantity" value="1" min="1"
+                                           max="@product.StockQuantity" inputmode="numeric" data-quantity-input />
+                                    <button type="button" data-quantity-increase aria-label="Povečaj količino">
+                                        <i class="bi bi-plus" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-lg flex-grow-1" type="submit">
+                                <i class="bi bi-cart-plus me-2" aria-hidden="true"></i>Dodaj v košarico
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <div class="purchase-login">
+                            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login"
+                               asp-route-returnUrl="@Context.Request.Path">
+                                <i class="bi bi-person me-2" aria-hidden="true"></i>Prijava za nakup
+                            </a>
+                            <small>Za dodajanje izdelka v košarico se prijavite.</small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="purchase-login">
+                        <button class="btn btn-secondary btn-lg" type="button" disabled>Izdelek trenutno ni na voljo</button>
+                    </div>
+                }
+
+                <div class="purchase-meta">
+                    <span><i class="bi bi-box-seam" aria-hidden="true"></i>Plačilo po povzetju</span>
+                    <span><i class="bi bi-shield-check" aria-hidden="true"></i>Zaloga se preveri ob naročilu</span>
+                </div>
+            </div>
+
+            @if (User.IsInRole(ApplicationRoles.Admin))
+            {
+                <a class="btn btn-outline-secondary mt-3" asp-action="Edit" asp-route-id="@product.Id">
+                    <i class="bi bi-pencil me-1" aria-hidden="true"></i>Uredi izdelek
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+@if (Model.RelatedProducts.Count > 0)
+{
+    <section class="related-products mt-5">
+        <div class="section-heading">
+            <h2>Morda vas zanima tudi</h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var relatedProduct in Model.RelatedProducts)
+            {
+                <partial name="_ProductCard" model="relatedProduct" />
+            }
+        </div>
+    </section>
+}

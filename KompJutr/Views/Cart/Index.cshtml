@@ -1,0 +1,67 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = "Košarica";
+}
+
+<h1 class="h2 mb-4">Košarica</h1>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="alert alert-info">
+        Košarica je prazna.
+        <a asp-controller="Products" asp-action="Browse">Poglejte izdelke</a>.
+    </div>
+}
+else
+{
+    <div class="table-responsive card">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Izdelek</th>
+                    <th>Cena</th>
+                    <th>Količina</th>
+                    <th>Skupaj</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId">@item.ProductName</a>
+                            @if (!item.IsAvailable)
+                            {
+                                <div class="small text-danger">Izdelek ni na voljo v izbrani količini.</div>
+                            }
+                        </td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>
+                            <form asp-action="Update" asp-route-itemId="@item.Id" method="post" class="d-flex gap-2">
+                                <input class="form-control form-control-sm" style="max-width: 80px" type="number" name="quantity" value="@item.Quantity" min="0" max="@item.StockQuantity" />
+                                <button class="btn btn-sm btn-outline-primary" type="submit">Posodobi</button>
+                            </form>
+                        </td>
+                        <td>@((item.Price * item.Quantity).ToString("C"))</td>
+                        <td>
+                            <form asp-action="Remove" asp-route-itemId="@item.Id" method="post">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Odstrani</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <form asp-action="Clear" method="post">
+            <button class="btn btn-outline-danger" type="submit">Izprazni košarico</button>
+        </form>
+        <div class="text-end">
+            <div class="h3">Skupaj: @Model.Total.ToString("C")</div>
+            <a class="btn btn-primary" asp-controller="Checkout" asp-action="Index">Na blagajno</a>
+        </div>
+    </div>
+}

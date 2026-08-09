@@ -1,0 +1,85 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Domov";
+    var heroProduct = Model.FeaturedProducts.FirstOrDefault(product => product.ImagePath is not null)
+                      ?? Model.FeaturedProducts.FirstOrDefault();
+}
+
+<section class="home-hero mb-5">
+    <div class="row align-items-center g-4 g-xl-5">
+        <div class="col-lg-7">
+            <h1 class="hero-title">Sestavite računalnik po svojih željah.</h1>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" asp-controller="Products" asp-action="Browse">
+                    Poglej izdelke <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+                <a class="hero-text-link" href="#kategorije">Oglej si kategorije</a>
+            </div>
+        </div>
+        @if (heroProduct is not null)
+        {
+            <div class="col-lg-5">
+                <a class="hero-product" asp-controller="Products" asp-action="Details" asp-route-id="@heroProduct.Id">
+                    <div class="hero-product-media">
+                        @if (heroProduct.ImagePath is not null)
+                        {
+                            <img src="@heroProduct.ImagePath" alt="@heroProduct.Name" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-box-seam" aria-hidden="true"></i>
+                        }
+                    </div>
+                    <div class="hero-product-info">
+                        <span>@heroProduct.Category.Name</span>
+                        <strong>@heroProduct.Name</strong>
+                        <div>
+                            <b>@heroProduct.Price.ToString("C")</b>
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+<section id="kategorije" class="home-section mb-5">
+    <div class="section-heading">
+        <h2>Kategorije</h2>
+        <a class="section-link" asp-controller="Products" asp-action="Browse">
+            Vsi izdelki <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    <div class="category-grid">
+        @foreach (var category in Model.Categories)
+        {
+            <a class="category-card" asp-controller="Products" asp-action="Browse" asp-route-categoryId="@category.Id">
+                <span class="category-icon" aria-hidden="true">
+                    <i class="bi @(category.IconName ?? "bi-grid")"></i>
+                </span>
+                <span class="category-content">
+                    <strong>@category.Name</strong>
+                    <small>@(category.Products.Count == 1 ? "1 izdelek" : $"{category.Products.Count} izdelkov")</small>
+                </span>
+                <span class="category-arrow" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
+            </a>
+        }
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="section-heading">
+        <h2>Izbrano iz ponudbe</h2>
+        <a class="section-link" asp-controller="Products" asp-action="Browse">
+            Vsi izdelki <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+    <div class="row g-4">
+        @foreach (var product in Model.FeaturedProducts)
+        {
+            <partial name="~/Views/Products/_ProductCard.cshtml" model="product" />
+        }
+    </div>
+</section>

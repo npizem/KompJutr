@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Strani ni mogoče najti";
+}
+
+<section class="empty-state" aria-labelledby="not-found-title">
+    <div class="display-1 fw-bold text-primary" aria-hidden="true">404</div>
+    <h1 id="not-found-title" class="h2">Strani ni mogoče najti</h1>
+    <p class="text-body-secondary">Povezava je morda zastarela ali pa je bila vsebina odstranjena.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">
+        <i class="bi bi-house-door me-2" aria-hidden="true"></i>Na začetno stran
+    </a>
+</section>

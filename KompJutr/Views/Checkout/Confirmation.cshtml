@@ -1,0 +1,12 @@
+@model Order
+@{
+    ViewData["Title"] = "Naročilo oddano";
+}
+
+<div class="card card-body text-center mx-auto" style="max-width: 600px">
+    <i class="bi bi-check-circle-fill display-3 text-success" aria-hidden="true"></i>
+    <h1 class="h2 mt-3">Naročilo je oddano</h1>
+    <p>Številka naročila: <strong>@Model.OrderNumber</strong></p>
+    <p class="h4">Skupaj: @Model.Total.ToString("C")</p>
+    <a class="btn btn-primary" asp-controller="Orders" asp-action="Details" asp-route-id="@Model.Id">Poglej naročilo</a>
+</div>

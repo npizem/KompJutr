@@ -1,0 +1,33 @@
+@model CategoryFormViewModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Uredi kategorijo" : "Nova kategorija";
+}
+
+<h1 class="h2 mb-4">@ViewData["Title"]</h1>
+<form asp-action="SaveCategory" method="post" class="card card-body">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Ime</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="IconName" class="form-label">Bootstrap ikona</label>
+        <input asp-for="IconName" class="form-control" placeholder="bi-cpu" />
+        <span asp-validation-for="IconName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DisplayOrder" class="form-label">Vrstni red</label>
+        <input asp-for="DisplayOrder" class="form-control" />
+        <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+    </div>
+    <div>
+        <button class="btn btn-primary" type="submit">Shrani</button>
+        <a class="btn btn-outline-secondary" asp-action="Categories">Prekliči</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

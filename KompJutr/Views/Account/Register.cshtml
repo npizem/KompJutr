@@ -1,0 +1,72 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Registracija";
+    ViewData["MetaDescription"] = "Ustvarite račun v spletni trgovini KompJutr.";
+}
+
+<div class="account-shell">
+    <div class="account-card card border-0 shadow-sm">
+        <div class="card-body p-4 p-lg-5">
+            <div class="mb-4">
+                <span class="account-icon" aria-hidden="true"><i class="bi bi-person-plus"></i></span>
+                <h1 class="h2 mt-3 mb-0">Ustvarite račun</h1>
+            </div>
+
+            <form asp-action="Register" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="DisplayName" class="form-label"></label>
+                    <input asp-for="DisplayName" class="form-control" autocomplete="name" autofocus />
+                    <span asp-validation-for="DisplayName" class="invalid-feedback d-block"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="invalid-feedback d-block"></span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="Password" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                            <button class="btn btn-outline-secondary" type="button" data-password-toggle
+                                    aria-label="Prikaži geslo" aria-controls="Password" aria-pressed="false">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="invalid-feedback d-block"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <div class="input-group">
+                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                            <button class="btn btn-outline-secondary" type="button" data-password-toggle
+                                    aria-label="Prikaži geslo" aria-controls="ConfirmPassword" aria-pressed="false">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="invalid-feedback d-block"></span>
+                    </div>
+                </div>
+
+                <p class="small text-body-secondary">
+                    Geslo mora vsebovati najmanj 8 znakov, veliko in malo črko, številko ter poseben znak.
+                </p>
+
+                <button type="submit" class="btn btn-primary w-100 py-2">Ustvari račun</button>
+            </form>
+
+            <p class="text-center text-body-secondary mt-4 mb-0">
+                Že imate račun?
+                <a asp-action="Login" class="fw-semibold">Prijavite se</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

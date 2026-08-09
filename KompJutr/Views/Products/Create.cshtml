@@ -1,0 +1,13 @@
+@model ProductFormViewModel
+@{
+    ViewData["Title"] = "Nov izdelek";
+}
+
+<h1 class="h2 mb-4">Nov izdelek</h1>
+<form method="post" enctype="multipart/form-data" class="card card-body">
+    <partial name="_ProductForm" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

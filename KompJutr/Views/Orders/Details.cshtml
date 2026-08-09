@@ -1,0 +1,76 @@
+@model Order
+@{
+    var isAdmin = (bool)(ViewData["Admin"] ?? false);
+    ViewData["Title"] = $"Naročilo {Model.OrderNumber}";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1 class="h2">Naročilo @Model.OrderNumber</h1>
+        <span class="badge text-bg-primary">@Model.Status.ToSlovenianLabel()</span>
+    </div>
+    <div class="d-flex gap-2 no-print">
+        <button id="print-order" class="btn btn-outline-primary" type="button">
+            <i class="bi bi-printer me-1" aria-hidden="true"></i>Natisni naročilo
+        </button>
+        <a class="btn btn-outline-secondary" asp-action="@(isAdmin ? "Admin" : "Index")">Nazaj</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card card-body">
+            <h2 class="h5">Izdelki</h2>
+            @foreach (var item in Model.Items)
+            {
+                <div class="d-flex justify-content-between border-bottom py-3">
+                    <div>
+                        <strong>@item.ProductName</strong>
+                        <div class="small text-body-secondary">@item.Quantity × @item.UnitPrice.ToString("C")</div>
+                    </div>
+                    <strong>@((item.UnitPrice * item.Quantity).ToString("C"))</strong>
+                </div>
+            }
+            <div class="text-end h4 mt-3">Skupaj: @Model.Total.ToString("C")</div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card card-body mb-3">
+            <h2 class="h5">Dostava</h2>
+            <p class="mb-1"><strong>@Model.RecipientName</strong></p>
+            <p>@Model.StreetAddress<br />@Model.PostalCode @Model.City<br />@Model.PhoneNumber</p>
+            @if (Model.Note is not null)
+            {
+                <p class="small mb-0">Opomba: @Model.Note</p>
+            }
+        </div>
+
+        @if (isAdmin)
+        {
+            <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post" class="card card-body no-print">
+                <label for="status" class="form-label">Spremeni status</label>
+                <select id="status" name="status" class="form-select mb-3">
+                    @foreach (var status in Enum.GetValues<OrderStatus>())
+                    {
+                        if (status == Model.Status)
+                        {
+                            <option value="@status" selected>@status.ToSlovenianLabel()</option>
+                        }
+                        else
+                        {
+                            <option value="@status">@status.ToSlovenianLabel()</option>
+                        }
+                    }
+                </select>
+                <button class="btn btn-primary" type="submit">Shrani status</button>
+            </form>
+        }
+        else if (Model.Status == OrderStatus.Pending)
+        {
+            <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="no-print">
+                <button class="btn btn-outline-danger" type="submit">Prekliči naročilo</button>
+            </form>
+        }
+    </div>
+</div>

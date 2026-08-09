@@ -1,0 +1,55 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Prijava";
+    ViewData["MetaDescription"] = "Prijavite se v svoj račun KompJutr.";
+}
+
+<div class="account-shell">
+    <div class="account-card card border-0 shadow-sm">
+        <div class="card-body p-4 p-lg-5">
+            <div class="mb-4">
+                <span class="account-icon" aria-hidden="true"><i class="bi bi-person-check"></i></span>
+                <h1 class="h2 mt-3 mb-0">Dobrodošli nazaj</h1>
+            </div>
+
+            <form asp-action="Login" method="post" novalidate>
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" autofocus />
+                    <span asp-validation-for="Email" class="invalid-feedback d-block"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                        <button class="btn btn-outline-secondary" type="button" data-password-toggle
+                                aria-label="Prikaži geslo" aria-controls="Password" aria-pressed="false">
+                            <i class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="invalid-feedback d-block"></span>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2">Prijava</button>
+            </form>
+
+            <p class="text-center text-body-secondary mt-4 mb-0">
+                Še nimate računa?
+                <a asp-action="Register" class="fw-semibold">Registrirajte se</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

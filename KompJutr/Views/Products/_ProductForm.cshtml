@@ -1,0 +1,50 @@
+@model ProductFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="CategoryId" class="form-label"></label>
+    <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+        <option value="">Izberite kategorijo</option>
+    </select>
+    <span asp-validation-for="CategoryId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" type="text" inputmode="decimal"
+               asp-format="{0:0.00}" placeholder="npr. 749,90" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="StockQuantity" class="form-label"></label>
+        <input asp-for="StockQuantity" class="form-control" />
+        <span asp-validation-for="StockQuantity" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Image" class="form-label"></label>
+    <input asp-for="Image" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+    <span asp-validation-for="Image" class="text-danger"></span>
+    @if (Model.CurrentImagePath is not null)
+    {
+        <img src="@Model.CurrentImagePath" class="product-form-image-preview d-block mt-2 border rounded" alt="Trenutna slika" />
+    }
+</div>
+<div class="form-check mb-4">
+    <input asp-for="IsActive" class="form-check-input" />
+    <label asp-for="IsActive" class="form-check-label"></label>
+</div>
+
+<button class="btn btn-primary" type="submit">Shrani</button>
+<a class="btn btn-outline-secondary" asp-controller="Admin" asp-action="Products">Prekliči</a>

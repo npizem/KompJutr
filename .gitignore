@@ -1,0 +1,28 @@
+# Build output
+**/bin/
+**/obj/
+
+# IDE files
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Local configuration and secrets
+appsettings.Local.json
+.env
+.env.*
+!.env.example
+
+# User uploads
+KompJutr/wwwroot/uploads/products/*
+!KompJutr/wwwroot/uploads/products/.gitkeep
+
+# Test output
+TestResults/
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
